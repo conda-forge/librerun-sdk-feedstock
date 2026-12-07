@@ -7,3 +7,22 @@ MACOSX_SDK_VERSION:  # [osx]
 # (or the similar file in the current version)
 rust_compiler_version:
   - 1.98.1
+
+# The C++ SDK also builds against Arrow 21 and 22. These older variants keep
+# librerun-sdk installable in environments pinned to an older Arrow, such as
+# pytorch 2.8 with fmt <12. The other entries match the conda-forge global
+# pinning, so update them when it changes. The pinning zips both keys.
+libarrow:
+  - "26.0"
+  - "25.0"
+  - "24.0"
+  - "23.0"
+  - "22.0"
+  - "21.0"
+libarrow_all:
+  - "26.0"
+  - "25.0"
+  - "24.0"
+  - "23.0"
+  - "22.0"
+  - "21.0"
