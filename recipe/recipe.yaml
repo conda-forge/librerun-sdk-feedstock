@@ -1,6 +1,6 @@
 context:
   name: librerun-sdk
-  version: "0.45.0"
+  version: "0.46.1"
 
 package:
   name: ${{ name }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://github.com/rerun-io/rerun/archive/refs/tags/${{ version }}.tar.gz
-  sha256: f8079799722e1bf362d57ff8676b142fd54fcf8980a0050b5ef92b83a1f7b3bf
+  sha256: 5cfb78fbb305bf0a41237342626995940e1e213ba60f3eb6e5d5b457fb7a0c51
   patches:
     - patches/0001-add-cmake-options-for-tests-and-examples.patch
 
