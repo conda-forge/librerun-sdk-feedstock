@@ -1,6 +1,6 @@
 context:
   name: librerun-sdk
-  version: "0.45.0"
+  version: "0.47.0"
 
 package:
   name: ${{ name }}
@@ -8,8 +8,11 @@ package:
 
 source:
   url: https://github.com/rerun-io/rerun/archive/refs/tags/${{ version }}.tar.gz
-  sha256: f8079799722e1bf362d57ff8676b142fd54fcf8980a0050b5ef92b83a1f7b3bf
+  sha256: f7f357354cee30153cce833c15b7272b42a931a4bf5e46775f08c17ee8a239d8
   patches:
+    # Adds RERUN_BUILD_* options so the build can skip upstream's examples, tests
+    # and doc snippets (the C++ tests fetch Catch2 at configure time). The same
+    # change was closed upstream (https://github.com/rerun-io/rerun/pull/7967); keep.
     - patches/0001-add-cmake-options-for-tests-and-examples.patch
 
 build:

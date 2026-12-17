@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 6f041470d..5d7ea5be3 100644
+index 9910a7c..27d79e0 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -142,6 +142,10 @@ if(MSVC)
+@@ -133,6 +133,10 @@ if(MSVC)
      add_compile_options("/MP")
  endif()
  
@@ -13,9 +13,9 @@ index 6f041470d..5d7ea5be3 100644
  # Signal to all our build scripts that we're inside the Rerun repository.
  set(RERUN_REPOSITORY YES)
  
-@@ -178,9 +182,15 @@ endif()
- # ------------------------------------------------------------------------------
- add_subdirectory(crates/top/rerun_c) # The Rerun C SDK library, must be included before the C++ SDK.
+@@ -175,9 +179,15 @@ if(NOT DEFINED RERUN_C_LIB)
+     add_subdirectory(crates/top/rerun_c) # The Rerun C SDK library, must be included before the C++ SDK.
+ endif()
  add_subdirectory(rerun_cpp) # The Rerun C++ SDK library.
 -add_subdirectory(examples/cpp)
 -add_subdirectory(tests/cpp)
@@ -33,7 +33,7 @@ index 6f041470d..5d7ea5be3 100644
  # ------------------------------------------------------------------------------
  # Setup an 'all_targets' target that depends on all targets in the project.
 diff --git a/rerun_cpp/CMakeLists.txt b/rerun_cpp/CMakeLists.txt
-index d9039a5e2..9ef0cfcb8 100644
+index 671ff24..afdcd95 100644
 --- a/rerun_cpp/CMakeLists.txt
 +++ b/rerun_cpp/CMakeLists.txt
 @@ -8,6 +8,8 @@ cmake_minimum_required(VERSION 3.16...3.27)
@@ -45,8 +45,7 @@ index d9039a5e2..9ef0cfcb8 100644
  message("Compiler: ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION} (${CMAKE_CXX_COMPILER})")
  
  set(RERUN_CPP_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src" CACHE PATH "Rerun include & source directory")
-@@ -231,6 +233,6 @@ install(FILES
- 
+@@ -256,6 +258,6 @@ install(FILES
  # -----------------------------------------------------------------------------
  # Add tests if they exist (they are not part of the distribution zip).
  # Has direct dependency to arrow, so needs to happen last.
